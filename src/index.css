@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-bg: #090D16;
+  --color-bg-soft: #0D1320;
+  --color-surface: #111827;
+  --color-surface-2: #151E30;
+  --color-border: #232E45;
+  --color-brass: #C99A5B;
+  --color-brass-light: #E3BC85;
+  --color-teal: #5EEAD4;
+  --color-teal-dim: #2DD4BF;
+  --color-ink: #EDEFF5;
+  --color-ink-muted: #8B93A8;
+  --color-ink-faint: #576078;
+
+  --animate-blink: blink 1.6s ease-in-out infinite;
+  --animate-float: float 7s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-14px); }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-brass);
+  color: #0A0E17;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brass);
+}
+
+.glass {
+  background: rgba(21, 30, 48, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(35, 46, 69, 0.8);
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--color-brass-light) 0%, var(--color-brass) 45%, var(--color-teal) 110%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.grid-noise {
+  background-image:
+    linear-gradient(rgba(237, 239, 245, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(237, 239, 245, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
